@@ -671,16 +671,6 @@
       "size": 25319
     },
     {
-      "path": "src/tools/etoile/__init__.py",
-      "sha256": "113c856fd1aab28f171bf6e66994f69bfc06d77e4470f2dc7cb270382b4fa9cd",
-      "size": 635
-    },
-    {
-      "path": "src/tools/etoile/core.py",
-      "sha256": "cadb267b1da258d136a9310118752ff62959c802d36ebb21bf337e29784dae99",
-      "size": 1674
-    },
-    {
       "path": "src/tools/grow/__init__.py",
       "sha256": "30d5ca8377234a1d902af37cf84eca340e6a3d155d7edc02bee6ebe53a5ee45c",
       "size": 6279
@@ -729,16 +719,6 @@
       "path": "src/tools/i/core.py",
       "sha256": "f048160cbccf668fcefdeb63ffbcc26fb233943ae5b3e317004044742c2a54e3",
       "size": 26729
-    },
-    {
-      "path": "src/tools/passage/__init__.py",
-      "sha256": "0a2c72b94edcc7b9d7b3fa26c6ab0ab2cb257fe684f68c3ed12d0761a89d533b",
-      "size": 679
-    },
-    {
-      "path": "src/tools/passage/core.py",
-      "sha256": "6a675f9e06ae019ad549c975fc4333a404a35c1aaf3ad316b181817e09832def",
-      "size": 1788
     },
     {
       "path": "src/tools/plan/__init__.py",
@@ -874,11 +854,6 @@
       "path": "src/web/onboarding.py",
       "sha256": "16407eb987fb3d7640962c3498f2196e95553e8ce337e0b784165488c85fded4",
       "size": 8100
-    },
-    {
-      "path": "src/web/passages.py",
-      "sha256": "adc575a8dc83ff4f99829d229fcdbb1c4d80609c52251b51d28599e9b3e0ad06",
-      "size": 7241
     },
     {
       "path": "src/web/plans.py",
