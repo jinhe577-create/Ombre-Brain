@@ -145,13 +145,28 @@ def test_legacy_archive_compatibility_requires_284_release_lock():
     Windows 都没有。缺了它 `utils.get_tzinfo()` 会静默兜底成固定 +08:00——
     配 America/New_York 的用户拿到东八区的解锁时间，且没有任何提示。
     详见 3.6.1 的 CHANGELOG。
+
+    2026-12-13（fork，基于 3.6.14）：照搬上游 testing 2026-12-01 的做法，把 pyjwt 2.13.0 → 2.15.1
+    （2.14.0 修十个 CVE，2.15.0 起修 PYSEC-2026-4141 / PYSEC-2026-4183）、certifi 2026.7.22 →
+    2026.11.20（PYSEC-2026-4320），另加 mcp 1.29.0 → 1.30.0（pip-audit 报五个 CVE：CVE-2026-59951 /
+    -115563 / -116684 / -116685 / -116686，1.30.0 起修复）。整体快照 UV_EXCLUDE_NEWER 仍是 2026-08-01，
+    只在仓库根的 uv.toml 里对这三个包单独放宽（pyjwt / certifi 到 2026-12-01，mcp 到上游 testing
+    的整体快照 2026-09-12）。评估结论是轻量变更，和 2026-08-25 加 tzdata 同类：
+
+    - 两份锁的 diff 各只有这三个包的版本号和哈希，其余包一个都没动，解析树没有重新收敛
+      （mcp 1.30.0 的依赖约束现有锁全部满足）；三个包的哈希与上游 testing 锁里的逐条一致。
+    - pyjwt、certifi 是无依赖的间接依赖（pyjwt 经 mcp，certifi 经 httpx / httpcore），源码不直接 import；
+      mcp 是小版本升级，与上游 testing 在 openai 3 / starlette 1.6 之外用的是同一版。
+    - 旧更新器仍会把「依赖变了」判为真并触发一次依赖安装，这条路径本身没变。
+    - 新锁跑 pip-audit 无已知漏洞。
+    - 以后整体推进快照超过 uv.toml 里的日期时，把对应条目删掉。
     """
     repo_root = Path(meta.__file__).resolve().parents[2]
     lock_bytes = (repo_root / "requirements.lock.txt").read_bytes()
     normalized = lock_bytes.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
 
     assert hashlib.sha256(normalized).hexdigest() == (
-        "ae0255bd41e5ceb45694244017a9b0b2dc1e4c445ab027cec1f7183ad969700a"
+        "0a2eae9a363ab1602ad5de00b59d3fb257b82b33c262e0802d279b7f8b0e1164"
     ), (
         "requirements.lock.txt 已变化：确认这次变化是否会影响还没升级过的旧版"
         "热更新器（尤其 v2.8.4 之前、缺少 lock 感知回退逻辑的实例），评估后再把"
@@ -303,7 +318,7 @@ def test_runtime_lock_probe_accepts_repository_release_lock_syntax(monkeypatch):
     lock = (repo_root / "requirements.lock.txt").read_bytes()
 
     assert meta._runtime_satisfies_locked_versions(lock) is True
-    assert b"mcp==1.29.0" in captured["content"]
+    assert b"mcp==1.30.0" in captured["content"]
 
 
 def test_runtime_lock_probe_nonzero_result_fails_closed_and_cleans_temp(
